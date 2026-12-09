@@ -1,0 +1,10 @@
+# dữ liệu
+*.csv
+*.parquet
+data/raw/
+# bí mật
+.env
+*.secret.yaml
+# python
+__pycache__/
+.venv/
