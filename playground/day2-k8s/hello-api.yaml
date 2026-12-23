@@ -1,0 +1,49 @@
+# ============ DEPLOYMENT: "luôn có 3 quầy hello-api" ============
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-api
+  labels:
+    app: hello-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello-api          # quản lý những pod mang nhãn này
+  template:                   # khuôn mẫu để tạo pod
+    metadata:
+      labels:
+        app: hello-api        # dán nhãn cho pod
+    spec:
+      containers:
+        - name: hello-api
+          image: hello-api:0.2
+          imagePullPolicy: IfNotPresent   # có sẵn thì dùng, không tải từ internet
+          ports:
+            - containerPort: 8080         # khớp với cổng uvicorn trong Dockerfile
+          env:
+            - name: APP_ENV
+              value: "k8s-dev"
+          resources:                      # Ngày 3 sẽ học kỹ
+            requests: { cpu: 50m, memory: 64Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
+          readinessProbe:                 # "quầy đã sẵn sàng nhận khách chưa?"
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:                  # "nhân viên quầy còn tỉnh không?"
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+# ============ SERVICE: "số hotline cố định" ============
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-api
+spec:
+  selector:
+    app: hello-api            # chuyển cuộc gọi tới mọi pod mang nhãn này
+  ports:
+    - port: 80                # cổng của hotline
+      targetPort: 8080        # cổng của quầy (container)
