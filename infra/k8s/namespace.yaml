@@ -1,0 +1,31 @@
+apiVersion: v1 
+kind: Namespace
+metadata:
+  name: data 
+  labels:
+    project: bank-mlops
+    layer: storage
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ml 
+  labels:
+    project: bank-mlops
+    layer: ml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: serving
+  labels:
+    project: bank-mlops
+    layer: serving
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    project: bank-mlops
+    layer: monitoring 
