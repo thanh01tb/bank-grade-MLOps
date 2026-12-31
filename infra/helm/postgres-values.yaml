@@ -1,0 +1,20 @@
+type: postgresql
+mode: standalone
+
+cluster:
+  instance: 2
+  storage:
+    size: 2Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  initdb:
+    database: mlops
+    owner: mlops
+
+backup:
+  enabled: false
